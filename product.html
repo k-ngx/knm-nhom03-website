@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Sản phẩm | Nhóm 03</title>
+<title>Sản phẩm | Nhóm Focust</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&family=Bricolage+Grotesque:wght@600;800&display=swap" rel="stylesheet">
@@ -15,9 +15,86 @@
 <main>
 <section class="page-title">
   <h1>Sản phẩm</h1>
-  <p class="lead">Sắp ra mắt.</p>
+  <p class="lead">Điện thoại gửi dữ liệu cho ESP32-S3, ESP32-S3 xử lý rồi đẩy hình lên màn hình để chiếu.</p>
 </section>
-<section class="tba"><p>Phần này đang được tụi mình chuẩn bị. Quay lại sau nhé!</p></section>
+
+<h2 class="sec-title">1. Tổng quan hệ thống</h2>
+<section class="flow" aria-label="Sơ đồ khối của hệ thống">
+  <div class="node">
+    <svg viewBox="0 0 48 48" aria-hidden="true"><rect x="13" y="4" width="22" height="40" rx="5"/><path d="M21 38h6"/></svg>
+    <h3>Điện thoại</h3><p>Chạy app, hệ thống trong app gửi dữ liệu cho ESP32-S3</p>
+  </div>
+  <div class="link"><span>Kết nối</span><i></i></div>
+  <div class="node hot">
+    <svg viewBox="0 0 48 48" aria-hidden="true"><rect x="12" y="12" width="24" height="24" rx="4"/><path d="M18 12V6M24 12V6M30 12V6M18 42v-6M24 42v-6M30 42v-6M12 18H6M12 24H6M12 30H6M42 18h-6M42 24h-6M42 30h-6"/></svg>
+    <h3>ESP32-S3</h3><p>Nhận dữ liệu, xử lý và lưu vào bộ nhớ</p>
+  </div>
+  <div class="link"><span>SPI</span><i></i></div>
+  <div class="node">
+    <svg viewBox="0 0 48 48" aria-hidden="true"><rect x="4" y="9" width="40" height="26" rx="4"/><path d="M18 42h12M24 35v7"/></svg>
+    <h3>Màn hình</h3><p>Hiển thị và chiếu nội dung</p>
+  </div>
+</section>
+
+<h2 class="sec-title">2. Sơ đồ nối dây</h2>
+<div class="tbl wiring"><svg viewBox="0 0 720 428" role="img" aria-label="Sơ đồ nối dây giữa ESP32-S3 và màn hình">
+  <rect class="chip" x="30" y="20" width="170" height="398" rx="16"/>
+  <rect class="chip" x="520" y="20" width="170" height="398" rx="16"/>
+  <text class="ttl" x="115" y="48" text-anchor="middle">ESP32-S3</text>
+  <text class="ttl" x="605" y="48" text-anchor="middle">Màn hình TFT</text>
+  <g class="pins">
+    <line x1="200" y1="90" x2="520" y2="90" stroke="#ff6b6b"/><text x="40" y="94">5V</text><text x="680" y="94" text-anchor="end">VCC</text><text class="mid" x="360" y="82" text-anchor="middle">Nguồn chính 5V</text>
+    <line x1="200" y1="128" x2="520" y2="128" stroke="#9a98b4"/><text x="40" y="132">GND</text><text x="680" y="132" text-anchor="end">GND</text><text class="mid" x="360" y="120" text-anchor="middle">Mass chung</text>
+    <line x1="200" y1="166" x2="520" y2="166" stroke="#ff9f5f"/><text x="40" y="170">3V3</text><text x="680" y="170" text-anchor="end">LED</text><text class="mid" x="360" y="158" text-anchor="middle">Cấp đèn nền 3.3V</text>
+    <line x1="200" y1="204" x2="520" y2="204" stroke="#a99bff"/><text x="40" y="208">GPIO23</text><text x="680" y="208" text-anchor="end">SDI (MOSI)</text><text class="mid" x="360" y="196" text-anchor="middle">Dữ liệu ra</text>
+    <line x1="200" y1="242" x2="520" y2="242" stroke="#6ab0ff"/><text x="40" y="246">GPIO19</text><text x="680" y="246" text-anchor="end">SDO (MISO)</text><text class="mid" x="360" y="234" text-anchor="middle">Dữ liệu vào</text>
+    <line x1="200" y1="280" x2="520" y2="280" stroke="#ff9bb8"/><text x="40" y="284">GPIO18</text><text x="680" y="284" text-anchor="end">SCK</text><text class="mid" x="360" y="272" text-anchor="middle">Xung nhịp</text>
+    <line x1="200" y1="318" x2="520" y2="318" stroke="#d9b65f"/><text x="40" y="322">GPIO15</text><text x="680" y="322" text-anchor="end">CS</text><text class="mid" x="360" y="310" text-anchor="middle">Chọn chip</text>
+    <line x1="200" y1="356" x2="520" y2="356" stroke="#5fd0b8"/><text x="40" y="360">GPIO21</text><text x="680" y="360" text-anchor="end">DC</text><text class="mid" x="360" y="348" text-anchor="middle">Lệnh / dữ liệu</text>
+    <line x1="200" y1="394" x2="520" y2="394" stroke="#b6e36a"/><text x="40" y="398">GPIO22</text><text x="680" y="398" text-anchor="end">RESET</text><text class="mid" x="360" y="386" text-anchor="middle">Reset</text>
+  </g>
+</svg></div>
+
+<div class="tbl"><table>
+  <thead><tr><th>ESP32-S3</th><th>Màn hình</th><th>Chức năng</th></tr></thead>
+  <tbody>
+    <tr><td>5V</td><td>VCC</td><td>Nguồn chính 5V</td></tr>
+    <tr><td>GND</td><td>GND</td><td>Mass chung</td></tr>
+    <tr><td>3V3</td><td>LED</td><td>Cấp đèn nền 3.3V</td></tr>
+    <tr><td>GPIO23</td><td>SDI (MOSI)</td><td>Dữ liệu ra</td></tr>
+    <tr><td>GPIO19</td><td>SDO (MISO)</td><td>Dữ liệu vào</td></tr>
+    <tr><td>GPIO18</td><td>SCK</td><td>Xung nhịp</td></tr>
+    <tr><td>GPIO15</td><td>CS</td><td>Chọn chip</td></tr>
+    <tr><td>GPIO21</td><td>DC</td><td>Lệnh / dữ liệu</td></tr>
+    <tr><td>GPIO22</td><td>RESET</td><td>Reset</td></tr>
+  </tbody>
+</table></div>
+
+<p class="muted code-label">Khai báo chân trong code:</p>
+<pre class="code"><code>#define TFT_MISO 19
+#define TFT_MOSI 23
+#define TFT_SCLK 18
+#define TFT_CS   15
+#define TFT_DC   21
+#define TFT_RST  22</code></pre>
+
+<h2 class="sec-title">3. Cách hoạt động</h2>
+<ol class="steps">
+  <li><b>Kết nối</b><span>Điện thoại bắt Wi-Fi hoặc Bluetooth hoặc kết nối dây với ESP32-S3.</span></li>
+  <li><b>Nạp dữ liệu</b><span>App gửi nội dung sang, ESP32-S3 lưu vào bộ nhớ flash.</span></li>
+  <li><b>Xử lý</b><span>ESP32-S3 giải mã và chuẩn bị từng khung hình.</span></li>
+  <li><b>Hiển thị</b><span>Dữ liệu đi qua SPI ra màn hình để chiếu.</span></li>
+</ol>
+
+<h2 class="sec-title">Linh kiện</h2>
+<ul class="chips parts">
+  <li>ESP32-S3 DevKit</li><li>Màn hình SPI</li><li>Cáp USB-C</li><li>Dây jumper</li><li>Điện thoại có app Focust</li>
+</ul>
+
+<h2 class="sec-title">Sản phẩm hoàn thiện</h2>
+<section class="final" data-zoom>
+  <img src="images/product-final.jpg" alt="Sản phẩm hoàn thiện" loading="lazy"> 
+</section>
 </main>
 <div id="site-footer"></div>
 </body>
